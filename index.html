@@ -11,51 +11,69 @@
   <meta property="og:description" content="Electrical Engineer specializing in embedded software, hardware/software integration, and EV systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.vincentchabot.com">
-  <meta property="og:image" content="https://www.vincentchabot.com/profile.jpg">
+  <meta property="og:image" content="https://www.vincentchabot.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vincent Chabot, Electrical Engineer: embedded software, vehicle networks, EV systems">
 
   <!-- Twitter / X card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vincent Chabot">
   <meta name="twitter:description" content="Electrical Engineer specializing in embedded software, hardware/software integration, and EV systems.">
-  <meta name="twitter:image" content="https://www.vincentchabot.com/profile.jpg">
+  <meta name="twitter:image" content="https://www.vincentchabot.com/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // Apply the theme before the page paints (avoids a flash of the wrong theme).
+    // A theme picked with the toggle wins; otherwise follow the device's setting.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ── THEME ── */
     :root {
+      color-scheme: light;
       --bg: hsl(0 0% 100%);
       --surface: hsl(0 0% 100%);
       --border: hsl(0 0% 92.2%);
+      --border-hover: hsl(0 0% 70.8%);
       --text-primary: hsl(0 0% 14.5%);
-      --text-secondary: hsl(0 0% 49%);
-      --text-muted: hsl(0 0% 64%);
+      --text-secondary: hsl(0 0% 42%);   /* 5.3:1 on white */
+      --text-muted: hsl(0 0% 46%);       /* 4.6:1 on white (WCAG AA) */
       --accent: #4f46e5;
+      --accent-hover: #3a3ae0;
       --accent-light: hsl(0 0% 97%);
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.28);
       --tag-bg: hsl(0 0% 97%);
       --radius: 0.625rem;
       --max-width: 48rem;
     }
 
     html.dark {
+      color-scheme: dark;
       --bg: hsl(0 0% 10%);
       --surface: hsl(0 0% 13%);
       --border: hsl(0 0% 22%);
       --text-primary: hsl(0 0% 93%);
-      --text-secondary: hsl(0 0% 60%);
-      --text-muted: hsl(0 0% 45%);
+      --text-secondary: hsl(0 0% 66%);   /* 7.4:1 on the dark background */
+      --text-muted: hsl(0 0% 54%);       /* 5.0:1 on the dark background (WCAG AA) */
       --accent: #6c63ff;
       --accent-light: hsl(0 0% 15%);
+      --accent-soft: rgba(108, 99, 255, 0.16);
+      --accent-border: rgba(108, 99, 255, 0.4);
       --tag-bg: hsl(0 0% 17%);
-    }
-
-    body, .timeline-company-group, .edu-card, .contact-card {
-      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     html { scroll-behavior: smooth; }
@@ -67,6 +85,7 @@
       font-size: 15px;
       line-height: 1.6;
       padding: 0 20px 80px;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .container {
@@ -90,17 +109,12 @@
       object-fit: cover;
       flex-shrink: 0;
       background: hsl(0 0% 97%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Inter', sans-serif;
-      font-size: 52px;
-      color: var(--accent);
-      letter-spacing: -1px;
+      filter: blur(8px);
+      transition: filter 0.6s ease;
     }
+    .avatar.loaded { filter: blur(0); }
 
     .header-info h1 {
-      font-family: 'Inter', sans-serif;
       font-size: 36px;
       font-weight: 700;
       letter-spacing: -0.5px;
@@ -112,24 +126,18 @@
     .typed-cursor {
       display: inline-block;
       width: 2px;
+      height: 0.85em;
       background: var(--text-primary);
       margin-left: 2px;
-      animation: blink 0.7s step-end infinite;
       vertical-align: baseline;
-      height: 0.85em;
       position: relative;
       top: 0.05em;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
+      animation: blink 0.7s step-end infinite;
     }
 
-    .header-info .title {
-      color: var(--text-secondary);
-      font-weight: 300;
-      margin-top: 4px;
-      font-size: 15px;
+    #name-dot {
+      cursor: pointer;
+      user-select: none;
     }
 
     .header-meta {
@@ -149,36 +157,6 @@
 
     .meta-item svg { flex-shrink: 0; }
 
-    .badge-available {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #15803d;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    .badge-available::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      border-radius: 50%;
-    }
-
-    /* ── DIVIDER ── */
-    .divider {
-      border: none;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
-      margin: 0;
-    }
-
-    /* ── HEADER PILLS ── */
     .header-pills {
       display: flex;
       flex-wrap: wrap;
@@ -199,8 +177,8 @@
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
       position: relative;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
 
     .pill:hover {
@@ -216,7 +194,6 @@
     }
 
     section h2 {
-      font-family: 'Inter', sans-serif;
       font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.3px;
@@ -226,6 +203,7 @@
       align-items: center;
       gap: 12px;
     }
+
     section h2::after {
       content: '';
       flex: 1;
@@ -233,68 +211,175 @@
       background: linear-gradient(to right, var(--border), transparent);
     }
 
-    /* ── ABOUT ── */
     .about-text {
       color: var(--text-secondary);
-      font-weight: 400;
       line-height: 1.75;
       max-width: 640px;
     }
 
     .about-text p + p { margin-top: 14px; }
 
-    /* ── TIMELINE ── */
-    .timeline { display: flex; flex-direction: column; gap: 0; 
-      padding-left: 32px;
-    }}
-
-    .timeline-item {
-      position: relative;
-      padding-left: 28px;
-      padding-bottom: 36px;
+    /* ── SCROLL FADE-IN ── (card rules below add their own hover transitions) */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .timeline-item:last-child { padding-bottom: 0; }
+    /* ── LOGO TILES (experience + education) ── */
+    .company-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      padding: 5px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+    /* full-bleed logos: no tile background/border, so nothing peeks out at the rounded corners */
+    .company-logo--fill { padding: 0; object-fit: cover; border: 0; background: transparent; }
+    .company-logo--tight { padding: 2px; }
 
-    .timeline-item::before {
+    /* ── EXPERIENCE TIMELINE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      padding-left: 32px;
+    }
+
+    .timeline-company-group {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 12px 4px 52px;
+      margin-left: -52px;
+      border-radius: 10px;
+      /* vertical center of the logo = top padding (12) + logo margin (2) + half the logo (22) */
+      --dot-y: 36px;
+    }
+
+    /* vertical line: each company draws its own full-height segment, so together they form
+       one continuous line from the first dot down to the last */
+    .timeline-company-group::before {
       content: '';
       position: absolute;
-      left: 5px;
-      top: 8px;
+      left: 20px;
+      top: 0;
       bottom: 0;
       width: 1px;
       background: var(--border);
     }
+    .timeline-company-group:first-child::before { top: var(--dot-y); }
+    /* after the last dot, the line keeps going a little and fades out */
+    .timeline-company-group:last-child::before {
+      background: linear-gradient(to bottom, var(--border) var(--dot-y), transparent);
+    }
 
-    .timeline-item:last-child::before { display: none; }
-
-    .timeline-item::after {
+    /* company dot, centered on the logo */
+    .timeline-company-group::after {
       content: '';
       position: absolute;
-      left: 1px;
-      top: 6px;
+      left: 16px;
+      top: calc(var(--dot-y) - 4.5px);
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: var(--bg);
-      border: 2px solid var(--border);
+      border: 2px solid var(--accent);
     }
 
-    .timeline-meta {
+    .timeline-company-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timeline-company-header { margin-bottom: 10px; }
+
+    .timeline-company-location-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .timeline-location {
-      display: flex;
-      align-items: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .timeline-company-location-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .timeline-company-dates {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px 8px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .timeline-company-name {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    /* "INTERNSHIP" label next to the role title (inline, so it follows the title when it wraps) */
+    .role-badge {
+      display: inline-block;
+      margin-left: 3px; /* plus the space before it in the HTML, which disappears if the badge wraps */
+      vertical-align: 2px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .timeline-role-item {
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    /* small role dots on the timeline line, for companies with several roles.
+       Offset = timeline gutter (32px) + logo width + gap */
+    .timeline-company-group--multi .timeline-role-item::before {
+      content: '';
+      position: absolute;
+      left: -90px;
+      top: 11px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+
+    .timeline-role-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .timeline-role-title {
+      font-size: 16px;
+      color: var(--text-primary);
     }
 
     .timeline-dates {
@@ -302,68 +387,30 @@
       font-size: 15px;
     }
 
-    .timeline-company {
-      font-weight: 600;
-      font-size: 16px;
-      margin-bottom: 1px;
-    }
-
-    .timeline-role {
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
-    .timeline-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .timeline-bullets li {
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 400;
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .timeline-bullets li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      color: var(--text-muted);
-    }
-
-    .timeline-bullets strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
     /* ── EDUCATION ── */
     .edu-card {
       padding: 14px 12px 14px 16px;
       margin-left: -16px;
-      display: block;
-      text-decoration: none;
-      color: inherit;
       border-radius: 10px;
-      padding-right: 12px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
-    .edu-card:hover {
-      transform: translateY(-3px) translateX(3px);
-      background: var(--accent-light);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    }
+    .edu-card + .edu-card { margin-top: 12px; }
 
     .edu-top {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .edu-main { flex: 1; min-width: 0; }
+
+    .edu-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 5px;
     }
 
     .edu-degree {
@@ -387,133 +434,62 @@
       font-size: 15px;
     }
 
-    .edu-gpa {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin-top: 2px;
+    /* ── CARD HOVER (experience + education) ──
+       Cards aren't links (only the ↗ button is), so hover is just a soft tint. */
+    .timeline-company-group,
+    .edu-card {
+      transition: opacity 0.55s ease, transform 0.55s ease, background 0.2s ease;
     }
 
-    /* ── STACK GRID ── */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    @media (hover: hover) {
+      .timeline-company-group:hover,
+      .edu-card:hover {
+        background: var(--accent-light);
+      }
     }
 
-    .stack-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .2s, box-shadow .2s;
-      cursor: default;
-    }
+    /* keeps the last word and the ↗ link on the same line */
+    .keep-together { white-space: nowrap; }
 
-    .stack-card:hover {
-      border-color: hsl(0 0% 70.8%);
-      box-shadow: 0 2px 12px rgba(0,0,0,.06);
-    }
-
-    .stack-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--tag-bg);
-      border-radius: 8px;
-      display: flex;
+    /* ── "VISIT WEBSITE" ARROW LINK ── */
+    .site-link {
+      position: relative;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      margin-left: 6px;
+      vertical-align: middle;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .stack-name {
-      font-size: 13.5px;
-      font-weight: 500;
+    /* invisible larger tap area for fingers */
+    .site-link::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
     }
 
-    .stack-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* ── PROJECTS ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .project-card {
+    .site-link:hover,
+    .site-link:focus-visible {
+      color: var(--accent);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .2s, box-shadow .2s;
-      display: flex;
-      flex-direction: column;
+      border-color: var(--border);
     }
 
-    .project-card:hover {
-      border-color: hsl(0 0% 70.8%);
-      box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    .site-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    .project-img {
-      width: 100%;
-      height: 140px;
-      background: linear-gradient(135deg, hsl(0 0% 97%) 0%, hsl(0 0% 93%) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-    }
-
-    .project-body {
-      padding: 16px 18px;
-      flex: 1;
-    }
-
-    .project-type {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-bottom: 4px;
-    }
-
-    .project-title {
-      font-weight: 600;
-      font-size: 14.5px;
-      margin-bottom: 6px;
-    }
-
-    .project-desc {
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      padding: 2px 8px;
-      border-radius: 6px;
+    .edu-school .site-link {
+      width: 24px;
+      height: 24px;
+      margin-left: 4px;
     }
 
     /* ── CONTACT ── */
@@ -534,12 +510,12 @@
       gap: 14px;
       text-decoration: none;
       color: inherit;
-      transition: border-color .2s, box-shadow .2s;
       height: 100%;
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .contact-card:hover {
-      border-color: hsl(0 0% 70.8%);
+      border-color: var(--border-hover);
       box-shadow: 0 2px 12px rgba(0,0,0,.06);
     }
 
@@ -565,433 +541,212 @@
       margin-top: 1px;
     }
 
+    /* ── EMAIL: envelope swaps to a copy icon on hover, then a green check once copied ── */
+    .email-icon {
+      position: relative;
+      display: inline-flex;
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+    .contact-card-icon .email-icon { width: 18px; height: 18px; }
+    /* fade only (no scaling): scale animations can leave small icons slightly blurry */
+    .email-icon svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 0.15s ease;
+    }
+    .email-icon .i-copy,
+    .email-icon .i-check { opacity: 0; }
+
+    @media (hover: hover) {
+      .copyable:hover .i-mail { opacity: 0; }
+      .copyable:hover .i-copy { opacity: 1; }
+    }
+    .copyable:focus-visible .i-mail { opacity: 0; }
+    .copyable:focus-visible .i-copy { opacity: 1; }
+
+    .copyable.copied .i-mail,
+    .copyable.copied .i-copy { opacity: 0; }
+    .copyable.copied .i-check { opacity: 1; color: #16a34a; }
+    html.dark .copyable.copied .i-check { color: #22c55e; }
+
+    .copyable:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .copied-tooltip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copied-tooltip.show { opacity: 1; }
+
+    /* ── FLOATING BUTTONS ── */
+    .corner-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    }
+    .corner-btn:hover { transform: scale(1.1); }
+
+    #dark-toggle .icon-sun  { display: none; }
+    #dark-toggle .icon-moon { display: block; }
+    html.dark #dark-toggle .icon-sun  { display: block; }
+    html.dark #dark-toggle .icon-moon { display: none; }
+
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #back-to-top:hover { background: var(--accent-hover); }
+
+    /* ── CONFETTI ── */
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 5px;
+      border-radius: 1px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti-fall 0.9s ease-out forwards;
+    }
+
     /* ── ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes confetti-fall {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0; }
+    }
 
-    /* ── RESPONSIVE ── */
+    /* ── TIME AT COMPANY: small neutral chip after the dates ── */
+    .duration-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ── REDUCED MOTION: no animations for visitors who ask their device for less motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .avatar { filter: none; }
+    }
+
+    /* ── MOBILE ── */
     @media (max-width: 580px) {
       body { padding: 0 16px 60px; }
 
-      .header { flex-direction: row; align-items: center; gap: 16px; }
+      .header { gap: 16px; }
       .avatar { width: 110px; height: 110px; }
       .header-info h1 { font-size: 24px; }
 
       .header-pills { gap: 6px; margin-top: 10px; }
       .pill { font-size: 12px; padding: 4px 10px; }
 
-      section { padding: 36px 0 0; }
-
       .timeline { padding-left: 60px; }
-      .timeline-company-group { padding-left: 20px; }
-      .timeline-company-group::before { left: 2px; }
-      .timeline-company-group::after { left: -2px; }
+      .timeline-company-group { gap: 10px; }
+      .timeline-company-group--multi .timeline-role-item::before { left: -80px; }
+      .company-logo { width: 38px; height: 38px; }
+      .timeline-company-group { --dot-y: 33px; } /* smaller logo: 12 + 2 + 19 */
 
-      .timeline-company-name { font-size: 16px; }
-      .timeline-role-title { font-size: 14px; }
-      .timeline-company-location-top,
-      .timeline-company-dates,
+      .timeline-company-location-top {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      .timeline-company-dates { justify-content: flex-start; }
       .timeline-dates { font-size: 13px; }
 
-      .timeline-company-location-top { flex-direction: column; gap: 2px; align-items: flex-start !important; justify-content: flex-start !important; }
-      .timeline-company-dates { text-align: left; align-self: flex-start; }
-      .timeline-company-location-left { align-self: flex-start; }
+      /* logo | details, with the years moved under the school name */
+      .edu-top {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 10px;
+      }
+      .edu-top .company-logo { grid-row: 1 / span 2; }
+      .edu-right { grid-column: 2; text-align: left; margin-top: 2px; }
 
-      .stack-grid { grid-template-columns: repeat(2, 1fr); }
-      .projects-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
     }
-
-    @media (max-width: 380px) {
-      .stack-grid { grid-template-columns: 1fr; }
-      .timeline-company-name { font-size: 15px; }
-    }
-
-    /* ── COMPANY-GROUPED TIMELINE ── */
-    .timeline-company-group {
-      position: relative;
-      padding-left: 52px;
-      padding-bottom: 60px;
-    }
-
-    .timeline-company-group::before {
-      content: '';
-      position: absolute;
-      left: 20px;
-      top: 10px;
-      bottom: 20px;
-      width: 1px;
-      background: var(--border);
-    }
-
-    .timeline-company-group--last::before { display: none; }
-
-    .timeline-company-group::after {
-      content: '';
-      position: absolute;
-      left: 16px;
-      top: 8px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2px solid var(--accent);
-    }
-
-    .timeline-company-header {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .timeline-company-name {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text-primary);
-    }
-
-    .timeline-company-location {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .timeline-roles {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .timeline-role-item {
-      position: relative;
-      padding: 0 0 8px 0;
-      border-left: none;
-      margin-left: 0;
-    }
-
-    .timeline-role-item:last-child {
-      border-left-color: transparent;
-    }
-
-    .timeline-role-item::before {
-      display: none;
-    }
-
-    .timeline-company-group--multi .timeline-role-item::before {
-      display: block;
-      content: '';
-      position: absolute;
-      left: -32px;
-      top: 11px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--border);
-      border: none;
-      transform: translateX(-50%);
-    }
-
-    .timeline-role-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .timeline-role-title {
-      font-size: 16px;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .role-badge {
-      font-size: 11px;
-      background: var(--tag-bg);
-      color: var(--text-muted);
-      padding: 1px 7px;
-      border-radius: 6px;
-      font-style: normal;
-    }
-
-      }
-
-    .timeline-company-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 0;
-      margin-bottom: 1px;
-      position: relative;
-    }
-
-    .timeline-company-header-text {
-      flex: 1;
-    }
-
-    .timeline-company-location-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 3px;
-    }
-
-    .timeline-company-location-left {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .timeline-company-name {
-      font-weight: 700;
-      font-size: 20px;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timeline-company-dates {
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-  
-    .edu-location {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
-
-    /* ── EXPERIENCE HOVER EFFECT ── */
-    .timeline-company-group {
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-      border-radius: 10px;
-      padding-right: 12px;
-      display: block;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .timeline-company-group:hover {
-      transform: translateY(-3px) translateX(3px);
-      background: var(--accent-light);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    }
-
-    .timeline-company-link {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .timeline-company-link:hover .timeline-company-name {
-      color: var(--accent);
-    }
-
-  
-    .employer-link {
-      text-decoration: none;
-      color: inherit;
-      transition: color 0.15s ease;
-    }
-    .employer-link:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    /* Make entire group clickable area feel interactive */
-    .timeline-company-group:hover .timeline-company-name {
-      color: var(--accent);
-    }
-
-    .edu-card:hover .edu-degree {
-      color: var(--accent);
-    }
-
-  
-  a.timeline-company-group.tapped,
-  a.edu-card.tapped {
-    background: var(--accent-light);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-  }
-
-  .visit-tooltip {
-    position: fixed;
-    background: #1a1a1a;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 6px;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 9999;
-    white-space: nowrap;
-    transform: translateX(-50%) translateY(-6px);
-    cursor: pointer;
-    user-select: none;
-  }
-  .visit-tooltip.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  .visit-tooltip:hover {
-    background: #333;
-  }
-
-  /* ── DARK MODE TOGGLE ── */
-  #dark-toggle {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-primary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-  #dark-toggle:hover { transform: scale(1.1); }
-  #dark-toggle .icon-sun  { display: none; }
-  #dark-toggle .icon-moon { display: block; }
-  html.dark #dark-toggle .icon-sun  { display: block; }
-  html.dark #dark-toggle .icon-moon { display: none; }
-
-  /* ── SCROLL FADE-IN ── */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-  }
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ── AVATAR BLUR-UP ── */
-  .avatar {
-    filter: blur(8px);
-    transition: filter 0.6s ease;
-  }
-  .avatar.loaded {
-    filter: blur(0);
-  }
-
-  /* ── COPY EMAIL ── */
-  .copy-email-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-  .copied-tooltip {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1a1a1a;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-  }
-  .copied-tooltip.show { opacity: 1; }
-
-  /* ── CONFETTI ── */
-  #name-dot {
-    cursor: pointer;
-    user-select: none;
-  }
-  .confetti-piece {
-    position: fixed;
-    width: 8px;
-    height: 5px;
-    border-radius: 1px;
-    opacity: 1;
-    pointer-events: none;
-    z-index: 9999;
-    animation: confetti-fall 0.9s ease-out forwards;
-  }
-  @keyframes confetti-fall {
-    0%   { transform: translate(0, 0) rotate(0deg);   opacity: 1; }
-    100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0; }
-  }
-
-  /* ── BACK TO TOP ── */
-  #back-to-top {
-    position: fixed;
-    bottom: 32px;
-    right: 24px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    pointer-events: none;
-    z-index: 999;
-  }
-  #back-to-top.visible {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-  #back-to-top:hover {
-    background: #3a3ae0;
-  }
-
-  /* ── EXPERIENCE HOVER EFFECTS ── */
-  .timeline-company-group {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    border-radius: 10px;
-    padding: 12px 12px 4px 52px;
-    margin-left: -52px;
-    cursor: pointer;
-  }
-
-  .timeline-company-group:hover {
-    transform: translateY(-3px) translateX(2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    background: var(--accent-light);
-  }
-  .timeline-company-group a.company-link {
-    text-decoration: none;
-    color: inherit;
-  }
-
   </style>
 </head>
 <body>
@@ -999,9 +754,9 @@
 
   <!-- HEADER -->
   <header class="header">
-    <img class="avatar" src="profile.jpg" alt="Vincent Chabot">
+    <img class="avatar" src="profile.jpg" alt="Vincent Chabot" width="150" height="150">
     <div class="header-info">
-      <h1 id="typed-name"></h1>
+      <h1 id="typed-name">Vincent Chabot<span id="name-dot">.</span></h1>
       <div class="header-meta">
         <span class="meta-item">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
@@ -1010,7 +765,7 @@
       </div>
       <div class="header-pills">
         <a id="contact-bar-email" class="pill" href="#">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="email-icon" aria-hidden="true"><svg class="i-mail" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><svg class="i-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           <span id="contact-bar-email-text"></span>
         </a>
         <a class="pill" href="resume.pdf" target="_blank">
@@ -1029,124 +784,135 @@
   <section>
     <h2>About me</h2>
     <div class="about-text">
-      <p>I'm an Electrical Engineer specializing in embedded software development as well as hardware/software integration and vehicle network architecture. I have demonstrated history of cross-team collaboration to deliver functional and reliable systems. I'm passionate about EVs, electrification, the automotive field and everything related to embedded systems engineering.</p>
+      <p>I'm an Electrical Engineer specializing in embedded software development as well as hardware/software integration and vehicle network architecture. I have a demonstrated history of cross-team collaboration to deliver functional and reliable systems. I'm passionate about EVs, electrification, the automotive field and everything related to embedded systems engineering.</p>
     </div>
   </section>
 
-  
-
-  <!-- EXPERIENCE -->
+  <!-- EXPERIENCE
+       Dates are written as data-start / data-end (YYYY-MM, or "present").
+       The script formats them in the current language; data-duration adds "· 6 yrs 1 mo". -->
   <section>
     <h2>Experience</h2>
     <div class="timeline">
 
-      <a class="timeline-company-group" href="https://kodiak.ai/" target="_blank" rel="noopener">
-        <div class="timeline-company-header">
-          
-          <div class="timeline-company-header-text">
-            <div class="timeline-company-location-top"><div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Mountain View, CA</div><div class="timeline-company-dates">Feb 2026 – Present</div></div>
-            <div class="timeline-company-name">Kodiak</div>
+      <div class="timeline-company-group">
+        <img class="company-logo company-logo--fill" src="logos/kodiak.png" alt="" width="44" height="44">
+        <div class="timeline-company-body">
+          <div class="timeline-company-header">
+            <div class="timeline-company-location-top">
+              <div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Mountain View, CA</div>
+              <div class="timeline-company-dates" data-start="2026-02" data-end="present" data-duration>Feb 2026 – Present</div>
+            </div>
+            <div class="timeline-company-name"><span class="org-name">Kodiak</span><a class="site-link" href="https://kodiak.ai/" target="_blank" rel="noopener" aria-label="Visit Kodiak website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
           </div>
-        </div>
-        <div class="timeline-roles">
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Vehicle Integration Engineer</span>
+          <div class="timeline-roles">
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Vehicle Integration Engineer</span>
+              </div>
             </div>
           </div>
         </div>
-      </a>
+      </div>
 
-
-      <a class="timeline-company-group timeline-company-group--multi" href="https://thelionelectric.com/" target="_blank" rel="noopener">
-        <div class="timeline-company-header">
-          
-          <div class="timeline-company-header-text">
-            <div class="timeline-company-location-top"><div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> St-Jérôme, QC, Canada</div><div class="timeline-company-dates">Jan 2020 – Jan 2026</div></div>
-            <div class="timeline-company-name">Lion Electric</div>
-          </div>
-        </div>
-        <div class="timeline-roles">
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Technical Lead – Body Controls Software &amp; Integration</span>
-              <span class="timeline-dates">Jul 2024 – Jan 2026</span>
+      <div class="timeline-company-group timeline-company-group--multi">
+        <img class="company-logo" src="logos/lion.png" alt="" width="44" height="44">
+        <div class="timeline-company-body">
+          <div class="timeline-company-header">
+            <div class="timeline-company-location-top">
+              <div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> St-Jérôme, QC, Canada</div>
+              <div class="timeline-company-dates" data-start="2020-01" data-end="2026-01" data-duration>Jan 2020 – Jan 2026</div>
             </div>
+            <div class="timeline-company-name"><span class="org-name">Lion Electric</span><a class="site-link" href="https://thelionelectric.com/" target="_blank" rel="noopener" aria-label="Visit Lion Electric website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
           </div>
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Sr. Embedded Software Engineer – Body Controls</span>
-              <span class="timeline-dates">Sep 2022 – Jul 2024</span>
+          <div class="timeline-roles">
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Technical Lead – Body Controls Software &amp; Integration</span>
+                <span class="timeline-dates" data-start="2024-07" data-end="2026-01">Jul 2024 – Jan 2026</span>
+              </div>
             </div>
-          </div>
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Embedded Systems Software Engineer</span>
-              <span class="timeline-dates">Jun 2020 – Sep 2022</span>
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Sr. Embedded Software Engineer – Body Controls</span>
+                <span class="timeline-dates" data-start="2022-09" data-end="2024-07">Sep 2022 – Jul 2024</span>
+              </div>
             </div>
-          </div>
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Electrical Engineer – Low Voltage Systems</span>
-              <span class="timeline-dates">Jan 2020 – Jun 2020</span>
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Embedded Systems Software Engineer</span>
+                <span class="timeline-dates" data-start="2020-06" data-end="2022-09">Jun 2020 – Sep 2022</span>
+              </div>
             </div>
-          </div>
-        </div>
-      </a>
-
-
-      <a class="timeline-company-group" href="https://wowwee.com/" target="_blank" rel="noopener">
-        <div class="timeline-company-header">
-          
-          <div class="timeline-company-header-text">
-            <div class="timeline-company-location-top"><div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div><div class="timeline-company-dates">Apr 2019 – Aug 2019</div></div>
-            <div class="timeline-company-name">WowWee <span class="role-badge">Internship</span></div>
-          </div>
-        </div>
-        <div class="timeline-roles">
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Embedded Software/Hardware Developer</span>
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Electrical Engineer – Low Voltage Systems</span>
+                <span class="timeline-dates" data-start="2020-01" data-end="2020-06">Jan 2020 – Jun 2020</span>
+              </div>
             </div>
           </div>
         </div>
-      </a>
+      </div>
 
-
-      <a class="timeline-company-group" href="https://www.centumelectronics.com/" target="_blank" rel="noopener">
-        <div class="timeline-company-header">
-          
-          <div class="timeline-company-header-text">
-            <div class="timeline-company-location-top"><div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div><div class="timeline-company-dates">Apr 2018 – Aug 2018</div></div>
-            <div class="timeline-company-name">Centum T&amp;S Transportation <span class="role-badge">Internship</span></div>
+      <div class="timeline-company-group">
+        <img class="company-logo company-logo--tight" src="logos/wowwee.svg" alt="" width="44" height="44">
+        <div class="timeline-company-body">
+          <div class="timeline-company-header">
+            <div class="timeline-company-location-top">
+              <div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div>
+              <div class="timeline-company-dates" data-start="2019-04" data-end="2019-08" data-duration>Apr 2019 – Aug 2019</div>
+            </div>
+            <div class="timeline-company-name"><span class="org-name">WowWee</span><a class="site-link" href="https://wowwee.com/" target="_blank" rel="noopener" aria-label="Visit WowWee website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
           </div>
-        </div>
-        <div class="timeline-roles">
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Hardware Designer</span>
+          <div class="timeline-roles">
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Embedded Software/Hardware Developer <span class="role-badge">Internship</span></span>
+              </div>
             </div>
           </div>
         </div>
-      </a>
+      </div>
 
-
-      <a class="timeline-company-group" href="https://zayo.com/" target="_blank" rel="noopener">
-        <div class="timeline-company-header">
-          
-          <div class="timeline-company-header-text">
-            <div class="timeline-company-location-top"><div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div><div class="timeline-company-dates">Feb 2018 – Apr 2019</div></div>
-            <div class="timeline-company-name">Zayo Group</div>
+      <div class="timeline-company-group">
+        <img class="company-logo" src="logos/centum.png" alt="" width="44" height="44">
+        <div class="timeline-company-body">
+          <div class="timeline-company-header">
+            <div class="timeline-company-location-top">
+              <div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div>
+              <div class="timeline-company-dates" data-start="2018-04" data-end="2018-08" data-duration>Apr 2018 – Aug 2018</div>
+            </div>
+            <div class="timeline-company-name"><span class="org-name">Centum T&amp;S Transportation</span><a class="site-link" href="https://www.centumelectronics.com/" target="_blank" rel="noopener" aria-label="Visit Centum T&amp;S Transportation website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
           </div>
-        </div>
-        <div class="timeline-roles">
-          <div class="timeline-role-item">
-            <div class="timeline-role-meta">
-              <span class="timeline-role-title">Communication Technician – CT2B | Tier II Support</span>
+          <div class="timeline-roles">
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Hardware Designer <span class="role-badge">Internship</span></span>
+              </div>
             </div>
           </div>
         </div>
-      </a>
+      </div>
+
+      <div class="timeline-company-group">
+        <img class="company-logo company-logo--fill" src="logos/zayo.jpg" alt="" width="44" height="44">
+        <div class="timeline-company-body">
+          <div class="timeline-company-header">
+            <div class="timeline-company-location-top">
+              <div class="timeline-company-location-left"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</div>
+              <div class="timeline-company-dates" data-start="2018-02" data-end="2019-04" data-duration>Feb 2018 – Apr 2019</div>
+            </div>
+            <div class="timeline-company-name"><span class="org-name">Zayo Group</span><a class="site-link" href="https://zayo.com/" target="_blank" rel="noopener" aria-label="Visit Zayo Group website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
+          </div>
+          <div class="timeline-roles">
+            <div class="timeline-role-item">
+              <div class="timeline-role-meta">
+                <span class="timeline-role-title">Communication Technician – CT2B | Tier II Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -1154,33 +920,33 @@
   <!-- EDUCATION -->
   <section>
     <h2>Education</h2>
-    <a class="edu-card" href="https://www.etsmtl.ca/" target="_blank" rel="noopener" style="margin-bottom:12px;">
+    <div class="edu-card">
       <div class="edu-top">
-        <div>
+        <img class="company-logo company-logo--fill" src="logos/ets.png" alt="" width="44" height="44">
+        <div class="edu-main">
           <p class="edu-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</p>
           <p class="edu-degree">Bachelor of Engineering – Electrical &amp; Electronics Engineering (EE)</p>
-          <p class="edu-school">École de Technologie Supérieure (ÉTS)</p>
+          <p class="edu-school"><span class="org-name">École de Technologie Supérieure <span class="keep-together">(ÉTS)<a class="site-link" href="https://www.etsmtl.ca/" target="_blank" rel="noopener" aria-label="Visit École de Technologie Supérieure (ÉTS) website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></span></span></p>
         </div>
         <div class="edu-right">
-          <p class="edu-year">2015 – 2019</p>
+          <p class="edu-year" data-start="2015" data-end="2019">2015 – 2019</p>
         </div>
       </div>
-    </a>
-    <a class="edu-card" href="https://www.dawsoncollege.qc.ca/" target="_blank" rel="noopener">
+    </div>
+    <div class="edu-card">
       <div class="edu-top">
-        <div>
+        <img class="company-logo company-logo--tight" src="logos/dawson.svg" alt="" width="44" height="44">
+        <div class="edu-main">
           <p class="edu-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg> Montréal, QC, Canada</p>
           <p class="edu-degree">Electronics Engineering Technology</p>
-          <p class="edu-school">Dawson College</p>
+          <p class="edu-school"><span class="org-name">Dawson College</span><a class="site-link" href="https://www.dawsoncollege.qc.ca/" target="_blank" rel="noopener" aria-label="Visit Dawson College website" title="Visit website"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
         </div>
         <div class="edu-right">
-          <p class="edu-year">Aug 2012 – May 2015</p>
+          <p class="edu-year" data-start="2012-08" data-end="2015-05">Aug 2012 – May 2015</p>
         </div>
       </div>
-    </a>
+    </div>
   </section>
-
-  
 
   <!-- CONTACT -->
   <section>
@@ -1188,7 +954,7 @@
     <div class="contact-grid">
       <a class="contact-card" id="contact-card-email" href="#">
         <div class="contact-card-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="email-icon" aria-hidden="true"><svg class="i-mail" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
         </div>
         <div>
           <p class="contact-card-label">Email</p>
@@ -1207,9 +973,11 @@
     </div>
   </section>
 
-</div><!-- /.page-wrapper -->
+  <footer class="site-footer">© <span id="footer-year">2026</span> Vincent Chabot</footer>
 
-<button id="dark-toggle" aria-label="Toggle dark mode">
+</div><!-- /.container -->
+
+<button id="dark-toggle" class="corner-btn" aria-label="Toggle dark mode">
   <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#7ea8d8" stroke="#5b8fc9" stroke-width="1.5" stroke-linejoin="round"/></svg>
   <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="5" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
@@ -1231,43 +999,170 @@
 </button>
 
 <script>
-  // Smooth avatar load
-  (function() {
-    var img = document.querySelector('.avatar');
-    if (!img) return;
-    if (img.complete) {
-      img.classList.add('loaded');
-    } else {
-      img.addEventListener('load', function() { img.classList.add('loaded'); });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function storageSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
+  // ── DATES + TIME AT EACH COMPANY ──
+  // Dates are written as data-start / data-end ("YYYY-MM", "YYYY" or "present").
+  // Elements with data-duration also get a "6 yrs 1 mo" chip, so the current job stays up to date.
+  (function () {
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var CLOCK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+    function parseDate(s) {
+      if (s === 'present') { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth(), present: true }; }
+      var p = s.split('-');
+      return { y: +p[0], m: p[1] ? +p[1] - 1 : null };
     }
+
+    function formatDate(d) {
+      if (d.present) return 'Present';
+      return d.m === null ? String(d.y) : MONTHS[d.m] + ' ' + d.y;
+    }
+
+    // Inclusive month count, like LinkedIn: Jan 2020 – Jan 2026 = 6 yrs 1 mo
+    function formatDuration(a, b) {
+      var months = (b.y * 12 + b.m) - (a.y * 12 + a.m) + 1;
+      var y = Math.floor(months / 12), m = months % 12, parts = [];
+      if (y) parts.push(y + (y === 1 ? ' yr' : ' yrs'));
+      if (m) parts.push(m + (m === 1 ? ' mo' : ' mos'));
+      return parts.join(' ');
+    }
+
+    document.querySelectorAll('[data-start]').forEach(function (el) {
+      var a = parseDate(el.getAttribute('data-start'));
+      var b = parseDate(el.getAttribute('data-end'));
+      el.textContent = '';
+      var range = document.createElement('span');
+      range.textContent = formatDate(a) + ' – ' + formatDate(b);
+      el.appendChild(range);
+      if (el.hasAttribute('data-duration')) {
+        var chip = document.createElement('span');
+        chip.className = 'duration-chip';
+        chip.innerHTML = CLOCK;
+        chip.appendChild(document.createTextNode(formatDuration(a, b)));
+        el.appendChild(chip);
+      }
+    });
   })();
 
-  // Scroll fade-in with cascade
-  (function() {
-    var targets = document.querySelectorAll('section, .timeline-company-group, .edu-card, .contact-card, .project-card');
-    targets.forEach(function(el) { el.classList.add('fade-in'); });
+  // ── EMAIL (built at runtime to keep it away from scrapers; click copies it) ──
+  (function () {
+    var email = 'vincent_chabot95' + '@' + 'hotmail.com';
+    document.getElementById('contact-bar-email-text').textContent = email;
+    document.getElementById('contact-card-email-text').textContent = email;
 
-    var observer = new IntersectionObserver(function(entries) {
-      // Group entries that are intersecting and stagger them
-      var visible = entries.filter(function(e) { return e.isIntersecting; });
-      visible.forEach(function(entry, i) {
-        setTimeout(function() {
+    function makeCopyable(linkEl) {
+      // Acts as a "copy" button: reachable with Tab, works with Enter/Space
+      linkEl.removeAttribute('href');
+      linkEl.classList.add('copyable');
+      linkEl.setAttribute('role', 'button');
+      linkEl.setAttribute('tabindex', '0');
+      linkEl.setAttribute('aria-label', 'Copy email address ' + email);
+      linkEl.setAttribute('title', 'Click to copy');
+      linkEl.style.cursor = 'pointer';
+      linkEl.style.position = 'relative';
+
+      var tooltip = document.createElement('span');
+      tooltip.className = 'copied-tooltip';
+      tooltip.setAttribute('role', 'status');
+      tooltip.textContent = 'Copied!';
+      linkEl.appendChild(tooltip);
+
+      var timer;
+      function copy() {
+        if (!navigator.clipboard) { window.location.href = 'mailto:' + email; return; }
+        navigator.clipboard.writeText(email).then(function () {
+          tooltip.classList.add('show');
+          linkEl.classList.add('copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            tooltip.classList.remove('show');
+            linkEl.classList.remove('copied');
+          }, 1800);
+        }, function () {
+          window.location.href = 'mailto:' + email; // clipboard blocked: open the mail app instead
+        });
+      }
+
+      linkEl.addEventListener('click', function (e) { e.preventDefault(); copy(); });
+      linkEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); }
+      });
+    }
+
+    makeCopyable(document.getElementById('contact-bar-email'));
+    makeCopyable(document.getElementById('contact-card-email'));
+  })();
+  // ── FOOTER YEAR ──
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // ── AVATAR blur-up ──
+  (function () {
+    var img = document.querySelector('.avatar');
+    if (img.complete) img.classList.add('loaded');
+    else img.addEventListener('load', function () { img.classList.add('loaded'); });
+  })();
+
+  // ── SCROLL FADE-IN (skipped when the visitor prefers reduced motion) ──
+  (function () {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var targets = document.querySelectorAll('section, .timeline-company-group, .edu-card, .contact-card');
+    targets.forEach(function (el) { el.classList.add('fade-in'); });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (entry, i) {
+        setTimeout(function () {
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }, i * 80);
       });
     }, { threshold: 0.1 });
 
-    targets.forEach(function(el) { observer.observe(el); });
+    targets.forEach(function (el) { observer.observe(el); });
   })();
 
-  // Confetti on blue dot click
-  (function() {
+  // ── TYPING ANIMATION ──
+  // The name is in the HTML (for search engines and screen readers); this replays it as typing.
+  (function () {
+    var el = document.getElementById('typed-name');
+    if (reduceMotion) return;
+
+    var text = 'Vincent Chabot';
+    var i = 0;
+    el.setAttribute('aria-label', text + '.');
+    el.textContent = '';
+    var textNode = document.createTextNode('');
+    var cursor = document.createElement('span');
+    cursor.className = 'typed-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    el.appendChild(textNode);
+    el.appendChild(cursor);
+
+    function type() {
+      if (i <= text.length) {
+        textNode.textContent = text.slice(0, i);
+        i++;
+        setTimeout(type, 60);
+      } else {
+        var dot = document.createElement('span');
+        dot.id = 'name-dot';
+        dot.textContent = '.';
+        el.insertBefore(dot, cursor);
+        setTimeout(function () { cursor.remove(); }, 800);
+      }
+    }
+    setTimeout(type, 300);
+  })();
+
+  // ── CONFETTI on the blue dot ──
+  (function () {
     var colors = ['#4f46e5','#f59e0b','#10b981','#ef4444','#3b82f6','#ec4899','#f97316'];
 
     function launchConfetti(x, y) {
-      var count = 36;
-      for (var i = 0; i < count; i++) {
+      for (var i = 0; i < 36; i++) {
         var piece = document.createElement('div');
         piece.className = 'confetti-piece';
         piece.style.left = x + 'px';
@@ -1284,222 +1179,47 @@
         piece.style.animationDuration = (0.6 + Math.random() * 0.5) + 's';
 
         document.body.appendChild(piece);
-        piece.addEventListener('animationend', function() { this.remove(); });
+        piece.addEventListener('animationend', function () { this.remove(); });
       }
     }
 
-    // Dot is injected by the typing animation, so watch for it
-    var observer = new MutationObserver(function() {
-      var dot = document.getElementById('name-dot');
-      if (dot) {
-        dot.addEventListener('click', function(e) {
-          e.preventDefault();
-          var rect = dot.getBoundingClientRect();
-          launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        });
-        observer.disconnect();
-      }
+    // Listen on the heading, since the typing animation re-creates the dot
+    document.getElementById('typed-name').addEventListener('click', function (e) {
+      if (e.target.id !== 'name-dot' || reduceMotion) return;
+      var rect = e.target.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
     });
-    observer.observe(document.getElementById('typed-name') || document.body, { childList: true, subtree: true });
   })();
 
-  // Dark mode toggle
-  (function() {
+  // ── DARK MODE TOGGLE (the initial theme is applied in <head>) ──
+  (function () {
     var html = document.documentElement;
-    var btn = document.getElementById('dark-toggle');
 
-    // Apply saved preference immediately
-    if (localStorage.getItem('theme') === 'dark') {
-      html.classList.add('dark');
-    }
-
-    btn.addEventListener('click', function() {
-      html.classList.toggle('dark');
-      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    document.getElementById('dark-toggle').addEventListener('click', function () {
+      var dark = html.classList.toggle('dark');
+      storageSet('theme', dark ? 'dark' : 'light');
     });
+
+    // Follow the device's light/dark setting live, until the visitor picks a theme with the toggle
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function onSystemChange(e) {
+      if (!storageGet('theme')) html.classList.toggle('dark', e.matches);
+    }
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
   })();
 
-  // Back to top button
-  (function() {
+  // ── BACK TO TOP ──
+  (function () {
     var btn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 300) {
-        btn.classList.add('visible');
-      } else {
-        btn.classList.remove('visible');
-      }
+    window.addEventListener('scroll', function () {
+      btn.classList.toggle('visible', window.scrollY > 300);
     });
-    btn.addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   })();
-
-  // Build email at runtime to prevent Cloudflare obfuscation
-  var u = 'vincent_chabot95';
-  var d = 'hotmail.com';
-  var email = u + '@' + d;
-
-  var barLink = document.getElementById('contact-bar-email');
-  var barText = document.getElementById('contact-bar-email-text');
-  if (barText) barText.textContent = email;
-
-  var cardLink = document.getElementById('contact-card-email');
-  var cardText = document.getElementById('contact-card-email-text');
-  if (cardText) cardText.textContent = email;
-
-  function makeCopyable(linkEl) {
-    if (!linkEl) return;
-    linkEl.removeAttribute('href');
-    linkEl.style.cursor = 'pointer';
-    linkEl.style.position = 'relative';
-
-    var tooltip = document.createElement('span');
-    tooltip.className = 'copied-tooltip';
-    tooltip.textContent = 'Copied!';
-    linkEl.appendChild(tooltip);
-
-    var timer;
-    linkEl.addEventListener('click', function(e) {
-      e.preventDefault();
-      navigator.clipboard.writeText(email).then(function() {
-        tooltip.classList.add('show');
-        clearTimeout(timer);
-        timer = setTimeout(function() { tooltip.classList.remove('show'); }, 1800);
-      });
-    });
-  }
-
-  makeCopyable(barLink);
-  makeCopyable(cardLink);
-
-  // Typing animation — runs once
-  (function() {
-    var el = document.getElementById('typed-name');
-    if (!el) return;
-    var text = 'Vincent Chabot';
-    var i = 0;
-    var cursor = document.createElement('span');
-    cursor.className = 'typed-cursor';
-    el.appendChild(cursor);
-
-    function type() {
-      if (i <= text.length) {
-        el.childNodes[0]
-          ? el.childNodes[0].textContent = text.slice(0, i)
-          : el.insertBefore(document.createTextNode(text.slice(0, i)), cursor);
-        i++;
-        setTimeout(type, 60);
-      } else {
-        // Add the blue dot, then stop cursor after a short pause
-        var dot = document.createElement('span');
-        dot.textContent = '.';
-        dot.id = 'name-dot';
-        el.insertBefore(dot, cursor);
-        setTimeout(function() { cursor.remove(); }, 800);
-      }
-    }
-
-    // Insert empty text node before cursor so we can update it
-    el.insertBefore(document.createTextNode(''), cursor);
-    setTimeout(type, 300);
-  })();
-  // Card navigation tooltip
-  var visitTooltip = document.createElement('span');
-  visitTooltip.className = 'visit-tooltip';
-  visitTooltip.textContent = 'Go to site →';
-  visitTooltip.style.pointerEvents = 'none';
-  document.body.appendChild(visitTooltip);
-  var visitTimer;
-  var currentTapped = null;
-  var tooltipClientX = 0;
-  var tooltipClientY = 0;
-  var scrollYAtClick = 0;
-
-  function isMobile() { return window.matchMedia('(max-width: 580px)').matches; }
-
-  // Keep tooltip fixed by compensating for scroll
-  window.addEventListener('scroll', function() {
-    if (visitTooltip.classList.contains('show')) {
-      var scrollDelta = window.scrollY - scrollYAtClick;
-      visitTooltip.style.top = (tooltipClientY - 36 - scrollDelta) + 'px';
-    }
-  });
-
-  visitTooltip.addEventListener('click', function(e) {
-    e.stopPropagation();
-    if (currentTapped) {
-      window.open(currentTapped.getAttribute('href'), '_blank', 'noopener');
-      dismissTooltip();
-    }
-  });
-
-  function dismissTooltip() {
-    visitTooltip.classList.remove('show');
-    visitTooltip.style.pointerEvents = 'none';
-    if (currentTapped) { currentTapped.classList.remove('tapped'); currentTapped = null; }
-    clearTimeout(visitTimer);
-  }
-
-  function showTooltip(e) {
-    tooltipClientX = e.clientX;
-    tooltipClientY = e.clientY;
-    scrollYAtClick = window.scrollY;
-    visitTooltip.style.left = tooltipClientX + 'px';
-    visitTooltip.style.top  = (tooltipClientY - 36) + 'px';
-    visitTooltip.style.transform = 'translateX(-50%)';
-    visitTooltip.style.pointerEvents = 'auto';
-    visitTooltip.classList.add('show');
-    visitTimer = setTimeout(dismissTooltip, 2500);
-  }
-
-  function setupTwoTap(selector) {
-    document.querySelectorAll(selector).forEach(function(card) {
-      var url = card.getAttribute('href');
-      if (!url || url === '#') return;
-
-      card.addEventListener('click', function(e) {
-        e.preventDefault();
-        var isActive = card.classList.contains('tapped');
-        var tooltipVisible = visitTooltip.classList.contains('show') && currentTapped === card;
-
-        dismissTooltip();
-
-        if (isMobile()) {
-          // Mobile: click 1 = highlight, click 2 = show tooltip, click 3 = navigate (via tooltip)
-          if (!isActive) {
-            // First click — just highlight
-            card.classList.add('tapped');
-            currentTapped = card;
-          } else if (!tooltipVisible) {
-            // Second click — show tooltip
-            card.classList.add('tapped');
-            currentTapped = card;
-            showTooltip(e);
-          }
-          // Third click handled by tooltip's own click listener
-        } else {
-          // Desktop: click 1 = highlight + show tooltip, click 2 = navigate (via tooltip)
-          if (!isActive) {
-            card.classList.add('tapped');
-            currentTapped = card;
-            showTooltip(e);
-          }
-        }
-      });
-    });
-  }
-
-  setupTwoTap('a.timeline-company-group');
-  setupTwoTap('a.edu-card');
-
-  // Click outside to dismiss
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('a.timeline-company-group') && !e.target.closest('a.edu-card') && e.target !== visitTooltip) {
-      dismissTooltip();
-    }
-  });
 </script>
 
 </body>
 </html>
-

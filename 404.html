@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 – Page Not Found | Vincent Chabot</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // Same theme as the main site: toggle choice wins, otherwise follow the device setting
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -11,10 +21,20 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: light;
       --bg: hsl(0 0% 100%);
       --text-primary: hsl(0 0% 14.5%);
-      --text-muted: hsl(0 0% 64%);
+      --text-muted: hsl(0 0% 46%);
       --accent: #4f46e5;
+      --accent-hover: #3a3ae0;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg: hsl(0 0% 10%);
+      --text-primary: hsl(0 0% 93%);
+      --text-muted: hsl(0 0% 54%);
+      --accent: #6c63ff;
     }
 
     body {
@@ -74,7 +94,7 @@
     }
 
     .home-link:hover {
-      background: #3a3ae0;
+      background: var(--accent-hover);
       transform: translateY(-2px);
     }
   </style>
